@@ -1,0 +1,1888 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where content has been compressed (code blocks are separated by ⋮---- delimiter).
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: **/.git/**, .crawler-sage/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Content has been compressed - code blocks are separated by ⋮---- delimiter
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+css/
+  games.css
+  style.css
+js/
+  app.js
+  config.js
+  games.js
+  utils.js
+.context.md
+desitv.html
+games.html
+index.html
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="css/games.css">
+/* ═══════════════════════════════════════════════════════════
+   GAMES PAGE — Arcade styles
+   ═══════════════════════════════════════════════════════════ */
+⋮----
+/* ─── ARCADE HERO ─── */
+.arcade-hero {
+.arcade-hero__bg { position: absolute; inset: 0; }
+.arcade-hero__grid {
+⋮----
+.arcade-hero__scanlines {
+.arcade-hero__content { position: relative; z-index: 2; text-align: center; width: 100%; padding: 60px 0; }
+.arcade-hero__badge {
+⋮----
+.arcade-hero__title {
+.arcade-hero__title-line { display: block; }
+.arcade-hero__title-line--accent {
+.arcade-hero__subtitle {
+⋮----
+/* ─── GAMES GRID ─── */
+.games-grid {
+.game-card {
+.game-card:hover {
+.game-card::before {
+.game-card:hover::before { opacity: 1; }
+⋮----
+.game-card__preview {
+.game-card__preview--snake { background: linear-gradient(135deg, #0a1628, #0d1f2d); }
+.game-card__preview--ttt { background: linear-gradient(135deg, #0a0c28, #1a0a28); }
+.game-card__preview--2048 { background: linear-gradient(135deg, #1a1600, #281e0a); }
+.game-card__preview--memory { background: linear-gradient(135deg, #0a1a10, #0a281a); }
+.game-card__preview--mines { background: linear-gradient(135deg, #1a0a0a, #280a14); }
+⋮----
+.game-card__pixel-art {
+.snake-art {
+.snake-art::before {
+.ttt-art { font-size: 56px; opacity: 0.15; }
+.num-art { font-size: 28px; opacity: 0.25; }
+.memory-art { font-size: 42px; opacity: 0.25; }
+.mines-art { font-size: 42px; opacity: 0.3; filter: grayscale(1); }
+⋮----
+.game-card__info { padding: 16px 20px; }
+.game-card__name {
+.game-card__desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.game-card__tag {
+⋮----
+/* ─── GAME MODAL ─── */
+.game-modal {
+.game-modal.open { opacity: 1; visibility: visible; }
+.game-modal__backdrop {
+.game-modal__container {
+.game-modal.open .game-modal__container { transform: scale(1) translateY(0); }
+⋮----
+.game-modal__header {
+.game-modal__title {
+.game-modal__controls { display: flex; align-items: center; gap: 12px; }
+.game-modal__score { font-size: 13px; color: var(--text-secondary); }
+.game-modal__score strong { color: var(--neon-blue); }
+.game-modal__btn {
+.game-modal__btn:hover { border-color: var(--neon-pink); color: var(--neon-pink); }
+⋮----
+.game-modal__body {
+.game-modal__body canvas {
+⋮----
+.game-modal__footer {
+.game-modal__hint {
+⋮----
+/* ─── TTT BOARD ─── */
+.ttt-board {
+.ttt-cell {
+.ttt-cell:hover { border-color: rgba(0,229,255,0.3); transform: scale(1.03); }
+.ttt-cell.x { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink-glow); }
+.ttt-cell.o { color: var(--neon-blue); text-shadow: 0 0 8px rgba(57,255,138,0.4); }
+.ttt-status {
+⋮----
+/* ─── 2048 BOARD ─── */
+.game-2048 { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.game-2048-board {
+.tile-2048 {
+.tile-2048[data-val="2"] { background: rgba(0,229,255,0.08); color: var(--neon-pink); }
+.tile-2048[data-val="4"] { background: rgba(0,229,255,0.14); color: var(--neon-pink); }
+.tile-2048[data-val="8"] { background: rgba(57,255,138,0.12); color: var(--neon-blue); }
+.tile-2048[data-val="16"] { background: rgba(57,255,138,0.2); color: var(--neon-blue); }
+.tile-2048[data-val="32"] { background: rgba(180,77,255,0.15); color: var(--neon-purple); font-size: 20px; }
+.tile-2048[data-val="64"] { background: rgba(180,77,255,0.25); color: var(--neon-purple); font-size: 20px; }
+.tile-2048[data-val="128"] { background: rgba(255,138,45,0.2); color: var(--neon-orange); font-size: 18px; }
+.tile-2048[data-val="256"] { background: rgba(255,138,45,0.3); color: var(--neon-orange); font-size: 18px; }
+.tile-2048[data-val="512"] { background: rgba(0,229,255,0.3); color: #fff; font-size: 18px; }
+.tile-2048[data-val="1024"] { background: rgba(0,229,255,0.4); color: #fff; font-size: 15px; }
+.tile-2048[data-val="2048"] { background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue)); color: #fff; font-size: 15px; text-shadow: 0 0 10px rgba(0,0,0,0.5); }
+⋮----
+/* ─── MEMORY BOARD ─── */
+.memory-board {
+.memory-card {
+.memory-card__inner {
+.memory-card.flipped .memory-card__inner { transform: rotateY(180deg); }
+.memory-card__front, .memory-card__back {
+.memory-card__front {
+.memory-card__back {
+.memory-card.matched .memory-card__back {
+⋮----
+/* ─── MINESWEEPER ─── */
+.mines-board {
+.mines-cell {
+.mines-cell:hover { border-color: rgba(0,229,255,0.3); }
+.mines-cell.revealed { background: rgba(255,255,255,0.02); cursor: default; border-color: rgba(255,255,255,0.03); }
+.mines-cell.mine { background: rgba(255,60,60,0.2); }
+.mines-cell.flagged::after { content: '🚩'; font-size: 12px; }
+.mines-cell[data-num="1"] { color: var(--neon-pink); }
+.mines-cell[data-num="2"] { color: var(--neon-blue); }
+.mines-cell[data-num="3"] { color: var(--neon-orange); }
+.mines-cell[data-num="4"] { color: var(--neon-purple); }
+.mines-cell[data-num="5"] { color: #ff4444; }
+.mines-cell[data-num="6"] { color: var(--neon-yellow); }
+⋮----
+/* ─── LIBRARY (Netflix-style) ─── */
+.library__intro {
+.library__filters {
+.lib-pill {
+.lib-pill:hover {
+.lib-pill.active {
+⋮----
+/* ── Search bar ── */
+.library__search { margin-bottom: clamp(32px, 5vh, 56px); max-width: 500px; }
+.glass-search {
+.glass-search:focus-within {
+.glass-search__icon { color: var(--text-muted); flex-shrink: 0; }
+.glass-search__input {
+.glass-search__input::placeholder { color: var(--text-muted); }
+.glass-search__glow {
+.glass-search:focus-within .glass-search__glow { opacity: 1; }
+⋮----
+/* ── Loading states ── */
+.library__loader, .glass-loader {
+.loader-ring {
+⋮----
+/* ── Netflix row ── */
+.lib-row { margin-bottom: 48px; }
+.lib-row__header {
+.lib-row__title {
+.lib-row__count {
+.lib-row__scroll-wrapper {
+.lib-row__track {
+.lib-row__track::-webkit-scrollbar { display: none; }
+⋮----
+/* ── Carousel arrows ── */
+.lib-row__arrow {
+.lib-row__arrow:hover {
+.lib-row__arrow--left { left: 0; }
+.lib-row__arrow--right { right: 0; }
+⋮----
+/* ═══════════════════════════════════════════
+   GLASS CARD — the star of the show
+   ═══════════════════════════════════════════ */
+.lib-card {
+.lib-card::before {
+.lib-card:hover::before { opacity: 1; }
+.lib-card::after {
+.lib-card > * { position: relative; z-index: 2; }
+.lib-card:hover {
+⋮----
+.lib-card__image {
+.lib-card__placeholder {
+⋮----
+.lib-card__body { padding: 12px 14px; }
+.lib-card__title {
+.lib-card__row2 {
+.lib-card__year {
+.lib-card__genre {
+.lib-card__rating {
+⋮----
+/* Hover overlay */
+.lib-card__hover-info {
+.lib-card:hover .lib-card__hover-info { opacity: 1; }
+.lib-card__hover-info span {
+.lib-card__hover-info small {
+/* RAWG rating stars in hover */
+.lib-card__hover-stars {
+.lib-card__hover-stars span {
+⋮----
+/* ═══════════════════════════════════════════
+   GLASS DETAIL OVERLAY
+   ═══════════════════════════════════════════ */
+.detail-overlay {
+.detail-overlay.open { opacity: 1; visibility: visible; }
+.detail-overlay__backdrop {
+.detail-overlay__sheet {
+.detail-overlay.open .detail-overlay__sheet { transform: translateX(-50%) translateY(0); }
+.detail-overlay__sheet::-webkit-scrollbar { width: 6px; }
+.detail-overlay__sheet::-webkit-scrollbar-thumb {
+⋮----
+/* Hero */
+.detail__hero {
+.detail__hero-gradient {
+.detail__close {
+.detail__close:hover {
+.detail__hero-content {
+.detail__title {
+.detail__meta {
+.detail__meta-tag {
+.detail__meta-tag--accent {
+.detail__meta-tag--green {
+.detail__meta-tag--esrb {
+.detail__tagline {
+⋮----
+/* Glass Tabs */
+.detail__tabs {
+.detail__tab {
+.detail__tab:hover { color: var(--text-primary); }
+.detail__tab.active {
+⋮----
+/* Panels */
+.detail__panels { padding: 28px 36px 44px; }
+.detail__panel { display: none; animation: panel-in 0.35s ease; }
+.detail__panel.active { display: block; }
+⋮----
+/* Glass card mixin */
+.glass-card {
+⋮----
+/* Overview */
+.detail__overview-grid {
+.detail__desc {
+.detail__desc h3 {
+.detail__desc h3:first-child { margin-top: 0; }
+.detail__desc a {
+.detail__desc a:hover { text-decoration: underline; }
+.detail__sidebar { display: flex; flex-direction: column; gap: 20px; }
+.detail__info-block { padding: 20px; }
+.detail__info-row {
+.detail__info-row:last-child { border-bottom: none; }
+.detail__info-label { color: var(--text-muted); }
+.detail__info-value {
+.detail__stats {
+.detail__stat-card {
+.detail__stat-card:hover {
+.detail__stat-value {
+.detail__stat-label {
+⋮----
+/* Ratings visual bar */
+.detail__ratings-visual {
+.detail__ratings-visual h4 {
+.rating-bar {
+.rating-bar:last-child { margin-bottom: 0; }
+.rating-bar__label {
+.rating-bar__track {
+.rating-bar__fill {
+.rating-bar__fill--exceptional { background: linear-gradient(90deg, #00e5ff, #39ff8a); }
+.rating-bar__fill--recommended { background: linear-gradient(90deg, #39ff8a, #8aff39); }
+.rating-bar__fill--meh { background: linear-gradient(90deg, #ff8a2d, #ffb84d); }
+.rating-bar__fill--skip { background: linear-gradient(90deg, #ff2d4d, #ff6680); }
+.rating-bar__count { color: var(--text-muted); width: 36px; text-align: right; }
+⋮----
+/* Tags */
+.detail__tags {
+.detail__tag {
+.detail__tag:hover {
+⋮----
+/* Media tab */
+.detail__media-grid {
+.detail__media-section h3 {
+.detail__video-wrap {
+.detail__video-wrap iframe {
+.detail__screenshots {
+.detail__screenshot {
+.detail__screenshot:hover {
+.detail__screenshot img { width: 100%; height: 100%; object-fit: cover; }
+⋮----
+/* Achievements tab */
+.achievement-grid {
+.achievement-card {
+.achievement-card:hover {
+.achievement-card__icon {
+.achievement-card__info { flex: 1; min-width: 0; }
+.achievement-card__name {
+.achievement-card__desc {
+.achievement-card__pct {
+⋮----
+/* Similar games row */
+.similar-row {
+.similar-row::-webkit-scrollbar { display: none; }
+.similar-card {
+.similar-card:hover {
+.similar-card__img {
+.similar-card__body { padding: 10px 12px; }
+.similar-card__title {
+.similar-card__meta {
+⋮----
+/* Store links */
+.store-grid {
+.store-link {
+.store-link:hover {
+.store-link__icon {
+⋮----
+/* Screenshot lightbox */
+.lightbox {
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img {
+⋮----
+.detail__overview-grid { grid-template-columns: 1fr; }
+.detail__hero { height: 260px; }
+.detail__hero-content { left: 20px; right: 20px; bottom: 20px; }
+.detail__tabs { padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.detail__tabs::-webkit-scrollbar { display: none; }
+.detail__panels { padding: 20px 20px 36px; }
+.lib-card { flex: 0 0 170px; height: 280px; }
+.lib-card__image, .lib-card__placeholder { height: 160px; }
+.achievement-grid { grid-template-columns: 1fr; }
+.store-grid { grid-template-columns: 1fr; }
+⋮----
+.lib-card { flex: 0 0 150px; height: 250px; }
+.lib-card__image, .lib-card__placeholder { height: 140px; }
+.detail-overlay__sheet { width: 100vw; top: 0; max-height: 100vh; border-radius: 0; }
+.similar-card { flex: 0 0 150px; }
+</file>
+
+<file path="css/style.css">
+/* ═══════════════════════════════════════════════════════════
+   PORTFOLIO — TOKYO NEON PARALLAX
+   Zero deps. Warm neon signs, LED displays, scanlines.
+   ═══════════════════════════════════════════════════════════ */
+⋮----
+:root {
+⋮----
+/* Tokyo night palette */
+⋮----
+/* Neon colors */
+⋮----
+/* ─── RESET ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+@media (pointer: coarse) { body { cursor: auto; } }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--neon-pink); color: var(--bg-primary); }
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+⋮----
+/* ─── CURSOR ─── */
+.cursor {
+.cursor-follower {
+.cursor--hover { transform: scale(2.5); }
+.cursor-follower--hover { width: 60px; height: 60px; top: -30px; left: -30px; border-color: var(--neon-pink); }
+@media (pointer: coarse) { .cursor, .cursor-follower { display: none; } }
+⋮----
+/* ─── LOADER ─── */
+.loader {
+.loader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+⋮----
+.loader__glitch {
+.loader__glitch::before, .loader__glitch::after {
+.loader__glitch::before {
+.loader__glitch::after {
+⋮----
+.loader__bar {
+.loader__bar-fill {
+.loader__counter {
+⋮----
+/* ─── SCROLL PROGRESS ─── */
+.scroll-progress {
+⋮----
+/* ─── NAVIGATION ─── */
+.nav {
+.nav.scrolled {
+.nav__logo {
+.nav__logo span { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink-glow); }
+.nav__links { display: flex; gap: 36px; }
+.nav__link {
+.nav__link::after {
+.nav__link:hover { color: var(--text-primary); }
+.nav__link:hover::after { width: 100%; }
+⋮----
+.nav__menu-btn {
+.nav__menu-btn span {
+.nav__menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.nav__menu-btn.active span:nth-child(2) { opacity: 0; }
+.nav__menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+⋮----
+.nav__links { display: none; }
+.nav__menu-btn { display: flex; }
+⋮----
+/* ─── MOBILE MENU ─── */
+.mobile-menu {
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu__link {
+.mobile-menu.open .mobile-menu__link { transform: translateY(0); opacity: 1; }
+.mobile-menu.open .mobile-menu__link:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.open .mobile-menu__link:nth-child(2) { transition-delay: 0.2s; }
+.mobile-menu.open .mobile-menu__link:nth-child(3) { transition-delay: 0.3s; }
+.mobile-menu.open .mobile-menu__link:nth-child(4) { transition-delay: 0.4s; }
+.mobile-menu.open .mobile-menu__link:nth-child(5) { transition-delay: 0.5s; }
+.mobile-menu.open .mobile-menu__link:nth-child(6) { transition-delay: 0.6s; }
+.mobile-menu__link:hover { color: var(--neon-pink); text-shadow: 0 0 12px var(--neon-pink-glow); }
+⋮----
+/* ═══════════════════════════════════════
+   HERO — Tokyo Night Scene
+   ═══════════════════════════════════════ */
+.hero {
+.parallax-container { position: absolute; inset: 0; overflow: hidden; }
+.parallax-layer {
+⋮----
+/* Stars */
+.hero__stars {
+⋮----
+/* Atmospheric glow */
+.hero__nebula {
+⋮----
+/* Skyline */
+.hero__skyline {
+⋮----
+/* Building shapes via gradients */
+⋮----
+.hero__skyline::before {
+⋮----
+/* Tiny windows */
+⋮----
+.hero__skyline::after {
+⋮----
+/* LED Signs — the hero of Tokyo aesthetic */
+.hero__led-signs { position: absolute; inset: 0; }
+.led-sign {
+.led-sign--1 {
+.led-sign--2 {
+.led-sign--3 {
+.led-sign--4 {
+.led-sign--5 {
+⋮----
+/* Neon reflections */
+.hero__neon-reflections {
+⋮----
+/* Scanlines — CRT/LED display feel */
+.hero__scanlines {
+⋮----
+/* Particles */
+.hero__particles { position: absolute; inset: 0; }
+.particle {
+⋮----
+/* Hero Content */
+.hero__content {
+.hero__tag {
+.hero__tag-line { width: 40px; height: 1px; background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink-glow); }
+.hero__tag-text {
+.hero__greeting {
+.hero__title {
+.hero__title-line { display: block; overflow: hidden; }
+.hero__title-line span {
+.hero__title-line:nth-child(1) span { animation-delay: 2.1s; }
+.hero__title-line:nth-child(2) span { animation-delay: 2.3s; }
+.hero__title-line--accent span {
+⋮----
+.hero__typewriter {
+.hero__typewriter-cursor {
+⋮----
+.hero__subtitle {
+.hero__cta {
+⋮----
+.hero__scroll-indicator {
+.hero__scroll-line {
+.hero__scroll-line::after {
+⋮----
+.hero__scroll-indicator span {
+⋮----
+/* ═══ BUTTONS ═══ */
+.btn {
+.btn--neon {
+.btn--neon:hover {
+.btn--ghost {
+.btn--ghost:hover {
+.btn--full { width: 100%; justify-content: center; }
+.btn svg { transition: transform 0.3s var(--ease-out-expo); }
+.btn:hover svg { transform: translate(3px, -3px); }
+@media (pointer: coarse) { .btn { cursor: pointer; } }
+⋮----
+/* ═══ SECTIONS ═══ */
+.section { position: relative; padding: var(--section-pad) 0; overflow: hidden; }
+.section__parallax-bg { position: absolute; inset: -100px 0; pointer-events: none; will-change: transform; }
+.about .section__parallax-bg { background: radial-gradient(ellipse 80% 60% at 80% 30%, rgba(0,229,255,0.02), transparent); }
+.skills .section__parallax-bg { background: radial-gradient(ellipse 80% 60% at 60% 70%, rgba(57,255,138,0.02), transparent); }
+.projects .section__parallax-bg { background: radial-gradient(ellipse 70% 50% at 20% 50%, rgba(180,77,255,0.02), transparent); }
+.contact .section__parallax-bg { background: radial-gradient(ellipse 70% 50% at 40% 30%, rgba(57,255,138,0.03), transparent); }
+⋮----
+.neon-line { position: absolute; left: 0; right: 0; height: 1px; }
+.neon-line--top { top: 0; background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-blue), transparent); opacity: 0.3; }
+⋮----
+.section__header { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(40px, 6vh, 72px); }
+.section__number {
+.section__title {
+.section__title span { color: var(--neon-pink); }
+⋮----
+/* ═══ REVEAL ═══ */
+[data-reveal] {
+[data-reveal].revealed { opacity: 1; transform: translateY(0); }
+[data-reveal-delay="100"] { transition-delay: 0.1s; }
+[data-reveal-delay="200"] { transition-delay: 0.2s; }
+[data-reveal-delay="250"] { transition-delay: 0.25s; }
+[data-reveal-delay="300"] { transition-delay: 0.3s; }
+[data-reveal-delay="400"] { transition-delay: 0.4s; }
+[data-reveal-delay="500"] { transition-delay: 0.5s; }
+[data-reveal-delay="600"] { transition-delay: 0.6s; }
+⋮----
+/* ═══ ABOUT ═══ */
+.about__grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about__image-wrapper { position: relative; aspect-ratio: 3/4; max-width: 340px; }
+.about__image {
+.about__image img { width: 100%; height: 100%; object-fit: cover; }
+.about__image-frame {
+.about__image-neon-border {
+.about__bio {
+.about__card {
+.about__card:hover { border-color: rgba(0, 229, 255, 0.2); }
+.about__card-header {
+.about__card-header h3 {
+.about__timeline { display: flex; flex-direction: column; gap: 16px; }
+.timeline-item {
+.timeline-item:hover { border-color: var(--neon-pink); }
+.timeline-item__company {
+.timeline-item__role {
+.timeline-item__date {
+.timeline-item__details {
+.about__info-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.info-chip {
+.info-chip svg { color: var(--neon-pink); flex-shrink: 0; }
+⋮----
+.about__grid { grid-template-columns: 1fr; gap: 40px; }
+.about__image-wrapper { max-width: 240px; margin: 0 auto; }
+⋮----
+/* ═══ SKILLS ═══ */
+.skills__marquee {
+.marquee__track { display: flex; width: max-content; animation: marquee-scroll 20s linear infinite; }
+⋮----
+.marquee__content { display: flex; align-items: center; gap: 24px; padding-right: 24px; }
+.marquee__item {
+.marquee__item:hover {
+.marquee__separator { color: var(--neon-blue); font-size: 12px; opacity: 0.4; }
+⋮----
+.skills__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--gap); }
+⋮----
+.skill-panel {
+.skill-panel:hover {
+.skill-panel__title {
+.skill-panel__neon-dot {
+.skill-panel__neon-dot--blue { background: var(--neon-blue); box-shadow: 0 0 8px var(--neon-blue-glow); }
+.skill-panel__bars { display: flex; flex-direction: column; gap: 14px; }
+⋮----
+.skill-bar {
+.skill-bar::before {
+.skill-bar::after {
+.skill-bar.animated::after { width: var(--bar-width); }
+.skill-bar .skill-bar__value {
+⋮----
+/* Blue variant for backend panel */
+.skill-panel:nth-child(2) .skill-bar::after {
+.skill-panel:nth-child(2) .skill-bar .skill-bar__value { color: var(--neon-blue); }
+⋮----
+/* ═══ PROJECTS ═══ */
+.projects__grid {
+.projects__loading {
+.projects__loading-pulse {
+⋮----
+.project-card {
+.project-card:hover {
+.project-card::before {
+.project-card:hover::before { opacity: 1; }
+⋮----
+.project-card__name {
+.project-card__name a {
+.project-card__name a:hover { color: var(--neon-pink); }
+.project-card__name svg {
+.project-card:hover .project-card__name svg {
+.project-card__desc {
+.project-card__meta { display: flex; justify-content: space-between; align-items: center; }
+.project-card__lang {
+.project-card__lang::before {
+.project-card__date { font-size: 11px; color: var(--text-muted); }
+⋮----
+.projects__more { text-align: center; margin-top: 40px; }
+⋮----
+/* ═══ CONTACT ═══ */
+.contact__wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.contact__intro {
+.contact__details { display: flex; flex-direction: column; gap: 20px; }
+.contact__link {
+.contact__link:hover { border-color: var(--neon-pink); }
+.contact__link-label {
+.contact__link-value { font-size: 15px; color: var(--text-primary); transition: color 0.3s ease; }
+.contact__link:hover .contact__link-value {
+⋮----
+.contact__form { display: flex; flex-direction: column; gap: 24px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form__group { position: relative; }
+.form__group input, .form__group textarea {
+.form__group textarea { resize: vertical; min-height: 80px; }
+.form__group label {
+.form__group input:focus ~ label, .form__group input:not(:placeholder-shown) ~ label,
+.form__line {
+.form__group input:focus ~ .form__line, .form__group textarea:focus ~ .form__line { width: 100%; }
+⋮----
+.form__message {
+.form__message.success { display: block; background: rgba(57,255,138,0.1); color: var(--neon-blue); }
+.form__message.error { display: block; background: rgba(0,229,255,0.1); color: var(--neon-pink); }
+⋮----
+.contact__wrapper { grid-template-columns: 1fr; }
+.form__row { grid-template-columns: 1fr; }
+⋮----
+.form__group input, .form__group textarea { cursor: auto; }
+⋮----
+/* ═══ FOOTER ═══ */
+.footer { padding: 24px 0; border-top: 1px solid var(--border); }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; }
+.footer__copy { font-size: 13px; color: var(--text-muted); }
+.footer__copy strong { color: var(--text-primary); font-weight: 600; }
+.footer__socials { display: flex; gap: 20px; }
+.footer__socials a {
+.footer__socials a:hover {
+⋮----
+/* ═══ RESPONSIVE ═══ */
+⋮----
+.hero__content { padding: 0 20px; }
+.footer__inner { flex-direction: column; gap: 12px; text-align: center; }
+.led-sign--3, .led-sign--4, .led-sign--5 { display: none; }
+⋮----
+/* ═══ REDUCED MOTION ═══ */
+⋮----
+*, *::before, *::after {
+.parallax-layer { transform: none !important; }
+[data-reveal] { opacity: 1; transform: none; }
+.marquee__track { animation: none; }
+.hero__scanlines { display: none; }
+</file>
+
+<file path="js/app.js">
+/* ═══════════════════════════════════════════════════════════
+   PORTFOLIO — app.js
+   Modules: Loader, Cursor, HeroParallax, ScrollParallax,
+   Particles, ScrollReveal, Typewriter, GitHubProjects,
+   SkillBars, ContactForm, Navigation, TiltEffect
+   ═══════════════════════════════════════════════════════════ */
+⋮----
+/* ─── LOADER ─── */
+⋮----
+init()
+⋮----
+const tick = () =>
+⋮----
+/* ─── CURSOR ─── */
+⋮----
+const loop = () =>
+⋮----
+/* ─── HERO PARALLAX (mouse-driven) ─── */
+⋮----
+/* ─── SCROLL PARALLAX (section backgrounds) ─── */
+⋮----
+const onScroll = () =>
+⋮----
+/* ─── SCROLL PROGRESS BAR ─── */
+⋮----
+/* ─── PARTICLES ─── */
+⋮----
+/* ─── SCROLL REVEAL ─── */
+⋮----
+/* ─── TYPEWRITER ─── */
+⋮----
+const type = () =>
+// Delay start until hero animation settles
+⋮----
+/* ─── GITHUB PROJECTS ─── */
+⋮----
+// Show loading
+⋮----
+// Filter out forks and sort: prioritize JS/React repos, then by recency
+⋮----
+const langPriority = l
+⋮----
+// Re-init reveal & tilt for injected cards
+⋮----
+escapeHtml(str)
+relativeDate(dateStr)
+⋮----
+/* ─── SKILL BARS ─── */
+⋮----
+// Inject value label if not already present
+⋮----
+/* ─── CONTACT FORM ─── */
+⋮----
+// Basic validation
+⋮----
+// Try Firebase if available
+⋮----
+// Fallback: simulate success (replace with your backend endpoint)
+⋮----
+showMessage(el, text, type)
+⋮----
+/* ─── NAVIGATION ─── */
+⋮----
+// Scrolled state
+⋮----
+// Mobile menu
+⋮----
+// Smooth scroll for all anchor links
+⋮----
+/* ─── TILT EFFECT ─── */
+⋮----
+/* ─── INIT ─── */
+</file>
+
+<file path="js/config.js">
+/* RAWG API Configuration — DO NOT commit this file */
+</file>
+
+<file path="js/games.js">
+/* ═══════════════════════════════════════════════════════════
+   GAMES.JS — 5 Playable Games + 2000s Gallery (Wikipedia API)
+   ═══════════════════════════════════════════════════════════ */
+⋮----
+if (!modal) return; // Not on games page
+⋮----
+/* ─── MODAL MANAGEMENT ─── */
+function openModal(name, hint)
+function closeModal()
+⋮----
+/* ═══════════════════════════════════════
+     GAME 1: SNAKE
+     ═══════════════════════════════════════ */
+class SnakeGame
+⋮----
+restart()
+_spawnFood()
+_onKey(e)
+update()
+draw()
+⋮----
+// Grid
+⋮----
+// Food
+⋮----
+// Snake
+⋮----
+// Game over
+⋮----
+destroy()
+⋮----
+/* ═══════════════════════════════════════
+     GAME 2: TIC-TAC-TOE (vs AI)
+     ═══════════════════════════════════════ */
+class TicTacToe
+⋮----
+render()
+move(i)
+checkWin()
+minimax(isMax, depth)
+bestMove()
+⋮----
+/* ═══════════════════════════════════════
+     GAME 3: 2048
+     ═══════════════════════════════════════ */
+class Game2048
+⋮----
+// Touch support
+⋮----
+// Reattach touch
+⋮----
+addTile()
+⋮----
+_onTouchStart(e)
+_onTouchEnd(e)
+move(dir)
+⋮----
+const getRow = (r)
+const setRow = (r, vals) =>
+const getCol = (c)
+const setCol = (c, vals) =>
+⋮----
+const merge = (line) =>
+⋮----
+canMove()
+⋮----
+/* ═══════════════════════════════════════
+     GAME 4: MEMORY MATCH
+     ═══════════════════════════════════════ */
+class MemoryMatch
+⋮----
+flip(i)
+⋮----
+/* ═══════════════════════════════════════
+     GAME 5: MINESWEEPER
+     ═══════════════════════════════════════ */
+class Minesweeper
+⋮----
+// Init
+⋮----
+// Place mines
+⋮----
+// Numbers
+⋮----
+reveal(r, c)
+⋮----
+// Reveal all mines
+⋮----
+// Check win
+⋮----
+flag(r, c)
+⋮----
+/* ─── GAME LAUNCHER ─── */
+⋮----
+snake:
+tictactoe:
+'2048':
+memory:
+minesweeper:
+⋮----
+/* ═══════════════════════════════════════════════════════════
+     COMMUNITY GAME LIBRARY — RAWG.io API powered
+     Glassmorphism Netflix-style · All eras
+     ═══════════════════════════════════════════════════════════ */
+⋮----
+function esc(s)
+⋮----
+/* ── RAWG fetch helper with caching ── */
+⋮----
+async function rawg(path, params =
+⋮----
+/* ── Curated slug lists for special rows ── */
+⋮----
+/* ── Row definitions: mix of curated slugs and RAWG API queries ── */
+⋮----
+/* ── Category → Row mapping for filter pills ── */
+⋮----
+/* ── Fetch games for a row definition ── */
+async function fetchRowGames(def)
+⋮----
+/* ── Build a single card element ── */
+function buildCard(game)
+⋮----
+/* ── Build a full row ── */
+function buildRow(def, games)
+⋮----
+/* ── Render all rows (or filtered subset) ── */
+⋮----
+async function renderLibrary()
+⋮----
+/* ── Filter pills ── */
+⋮----
+/* ── Search bar ── */
+⋮----
+// Restore original rows
+⋮----
+// Remove search results row
+⋮----
+// Hide all normal rows
+⋮----
+// Remove old search row
+⋮----
+} catch { /* search failed silently */ }
+⋮----
+/* ═══════════════════════════════════════════
+     DETAIL OVERLAY — full RAWG data
+     ═══════════════════════════════════════════ */
+⋮----
+function closeDetail()
+⋮----
+// Remove iframes to stop video playback
+⋮----
+// Tab switching
+⋮----
+/* Store name mapping */
+⋮----
+async function openDetail(gameId)
+⋮----
+// Reset to overview tab
+⋮----
+// Loading state
+⋮----
+// ── HERO
+⋮----
+// ── META TAGS
+⋮----
+// ── DESCRIPTION (clean HTML from RAWG)
+⋮----
+// Strip any embedded scripts for safety
+⋮----
+// ── SIDEBAR INFO
+⋮----
+// ── STATS
+⋮----
+// ── RATINGS VISUAL BARS
+⋮----
+// ── TAGS
+⋮----
+// ── MEDIA TAB (screenshots + trailers — parallel fetch)
+⋮----
+// Trailers from RAWG movies endpoint
+⋮----
+// If no RAWG movies, try YouTube (game.clip or search)
+⋮----
+// Screenshots
+⋮----
+// Also show the additional background images if available
+⋮----
+// Wire screenshot lightbox
+⋮----
+// ── ACHIEVEMENTS TAB (lazy load on tab click)
+⋮----
+const loadAch = async () =>
+⋮----
+// ── SIMILAR GAMES TAB (lazy load)
+⋮----
+const loadSim = async () =>
+⋮----
+// Fallback: game-series
+⋮----
+// Wire clicks on similar cards
+⋮----
+// ── STORES TAB (lazy load)
+⋮----
+const loadSt = async () =>
+⋮----
+/* ── Screenshot lightbox ── */
+⋮----
+function openLightbox(src)
+⋮----
+// ─── INIT LIBRARY ───
+</file>
+
+<file path="js/utils.js">
+/* ═══════════════════════════════════════════════════════════
+   PORTFOLIO — utils.js
+   Shared utilities, constants, and helper functions
+   ═══════════════════════════════════════════════════════════ */
+⋮----
+/* ─── MATH UTILITIES ─── */
+⋮----
+lerp: (a, b, t)
+⋮----
+/* ─── CONTACT INFO ─── */
+⋮----
+/* ─── DOM UTILITIES ─── */
+addCursorHoverEffect: (cursor, follower, selectors) =>
+</file>
+
+<file path=".context.md">
+# Codebase Context
+
+> Generated by [Crawler Sage](https://github.com/pudiish/crawler-sage) at 2026-04-18T18:12:53.473Z
+
+| Metric | Value |
+|--------|-------|
+| Files | 5 |
+| Tokens | ~7,379 |
+| Characters | 22,669 |
+| Style | xml (tree-sitter compressed) |
+| Duration | 1806ms |
+
+## Full Output
+
+`.crawler-sage/repomix-output.xml`
+
+## Directory Structure
+
+```
+├── css/
+│   ├── games.css
+│   └── style.css
+├── js/
+│   ├── app.js
+│   ├── config.js
+│   ├── games.js
+│   └── utils.js
+├── .context.md
+├── desitv.html
+├── games.html
+└── index.html
+```
+</file>
+
+<file path="desitv.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesiTV — ishwar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .desitv-page { padding-top: 60px; min-height: 100vh; display: flex; flex-direction: column; }
+    .desitv-header {
+      text-align: center; padding: clamp(32px, 5vw, 60px) 20px clamp(16px, 3vw, 32px);
+    }
+    .desitv-badge {
+      display: inline-block; font-family: var(--font-display); font-size: 11px;
+      letter-spacing: 0.2em; color: var(--neon-pink); text-transform: uppercase;
+      border: 1px solid var(--neon-pink); padding: 6px 20px; border-radius: 40px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 10px var(--neon-pink-glow), inset 0 0 10px rgba(0,229,255,0.05);
+    }
+    .desitv-title {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(36px, 8vw, 72px); line-height: 1; margin-bottom: 12px;
+    }
+    .desitv-title span {
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 20px var(--neon-pink-glow));
+    }
+    .desitv-subtitle {
+      font-size: clamp(14px, 1.6vw, 18px); color: var(--text-secondary);
+      max-width: 600px; margin: 0 auto 20px;
+    }
+    .desitv-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-size: 14px; font-weight: 500;
+      color: var(--neon-pink); border: 1px solid var(--neon-pink);
+      padding: 10px 24px; border-radius: 60px;
+      box-shadow: 0 0 10px var(--neon-pink-glow), inset 0 0 10px rgba(0,229,255,0.05);
+      transition: all 0.4s var(--ease-out-expo); margin-bottom: 24px;
+    }
+    .desitv-link:hover {
+      background: var(--neon-pink); color: var(--bg-primary);
+      box-shadow: 0 0 20px var(--neon-pink-glow), 0 0 40px rgba(0,229,255,0.15);
+      transform: translateY(-2px);
+    }
+    .desitv-embed-wrapper {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 0 clamp(12px, 2vw, 32px) clamp(20px, 3vw, 40px);
+    }
+    .desitv-embed-container {
+      flex: 1; min-height: 70vh; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,229,255,0.05);
+    }
+    .desitv-embed-container iframe {
+      width: 100%; height: 100%; border: none; position: absolute; inset: 0;
+      background: #000;
+    }
+    .desitv-embed-container .desitv-loading {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; flex-direction: column; gap: 16px;
+      background: var(--bg-card); color: var(--text-muted); font-size: 14px; z-index: 1;
+    }
+    .desitv-loading-pulse {
+      width: 24px; height: 24px; border: 2px solid var(--neon-pink);
+      border-top-color: transparent; border-radius: 50%;
+      animation: desitv-spin 0.8s linear infinite;
+      box-shadow: 0 0 8px var(--neon-pink-glow);
+    }
+    @keyframes desitv-spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .desitv-embed-container { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Pudi<span>Ish</span></a>
+    <div class="nav__links">
+      <a href="index.html#about" class="nav__link">About</a>
+      <a href="index.html#skills" class="nav__link">Skills</a>
+      <a href="index.html#projects" class="nav__link">Projects</a>
+      <a href="games.html" class="nav__link">Arcade</a>
+      <a href="desitv.html" class="nav__link" style="color:var(--neon-pink);text-shadow:0 0 8px var(--neon-pink-glow);">DesiTV</a>
+      <a href="index.html#contact" class="nav__link">Contact</a>
+    </div>
+    <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#about" class="mobile-menu__link">About</a>
+    <a href="index.html#skills" class="mobile-menu__link">Skills</a>
+    <a href="index.html#projects" class="mobile-menu__link">Projects</a>
+    <a href="games.html" class="mobile-menu__link">Arcade</a>
+    <a href="desitv.html" class="mobile-menu__link">DesiTV</a>
+    <a href="index.html#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- DesiTV Page -->
+  <section class="desitv-page">
+    <div class="desitv-header">
+      <div class="desitv-badge">📺 LIVE</div>
+      <h1 class="desitv-title"><span>DesiTV</span></h1>
+      <p class="desitv-subtitle">Nostalgic retro TV streaming — relive the 2000s Indian television experience, synced across all devices.</p>
+      <a href="https://desi-tv.vercel.app/tv" target="_blank" rel="noopener noreferrer" class="desitv-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in New Tab
+      </a>
+    </div>
+
+    <div class="desitv-embed-wrapper">
+      <div class="desitv-embed-container">
+        <div class="desitv-loading" id="desitv-loading">
+          <div class="desitv-loading-pulse"></div>
+          <span>Loading DesiTV...</span>
+        </div>
+        <iframe
+          src="https://desi-tv.vercel.app/tv"
+          title="DesiTV"
+          allow="autoplay; fullscreen; encrypted-media"
+          allowfullscreen
+          loading="lazy"
+          onload="document.getElementById('desitv-loading').style.display='none';"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy"><a href="index.html" style="color:var(--neon-pink)">&larr; Back to Portfolio</a></span>
+      <span class="footer__copy">Built by <strong>ishwar</strong> &mdash; &copy; 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+</file>
+
+<file path="games.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade — ishwar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Pudi<span>Ish</span></a>
+    <div class="nav__links">
+      <a href="index.html#about" class="nav__link">About</a>
+      <a href="index.html#skills" class="nav__link">Skills</a>
+      <a href="index.html#projects" class="nav__link">Projects</a>
+      <a href="games.html" class="nav__link" style="color:var(--neon-pink);text-shadow:0 0 8px var(--neon-pink-glow);">Arcade</a>
+      <a href="desitv.html" class="nav__link">DesiTV</a>
+      <a href="index.html#contact" class="nav__link">Contact</a>
+    </div>
+    <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#about" class="mobile-menu__link">About</a>
+    <a href="index.html#skills" class="mobile-menu__link">Skills</a>
+    <a href="index.html#projects" class="mobile-menu__link">Projects</a>
+    <a href="games.html" class="mobile-menu__link">Arcade</a>
+    <a href="desitv.html" class="mobile-menu__link">DesiTV</a>
+    <a href="index.html#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ═══ ARCADE HERO ═══ -->
+  <section class="arcade-hero">
+    <div class="arcade-hero__bg">
+      <div class="arcade-hero__grid"></div>
+      <div class="arcade-hero__scanlines"></div>
+    </div>
+    <div class="container arcade-hero__content">
+      <div class="arcade-hero__badge">INSERT COIN</div>
+      <h1 class="arcade-hero__title">
+        <span class="arcade-hero__title-line">Retro</span>
+        <span class="arcade-hero__title-line arcade-hero__title-line--accent">Arcade</span>
+      </h1>
+      <p class="arcade-hero__subtitle">Classic games from the golden era. Click a game to play — no quarters needed.</p>
+    </div>
+  </section>
+
+  <!-- ═══ PLAYABLE GAMES ═══ -->
+  <section class="section games-section" id="play">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">01</span>
+        <h2 class="section__title">Play Now<span>.</span></h2>
+      </div>
+      <div class="games-grid" id="games-grid">
+
+        <div class="game-card" data-game="snake" data-reveal>
+          <div class="game-card__preview game-card__preview--snake">
+            <div class="game-card__pixel-art snake-art"></div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Snake</h3>
+            <p class="game-card__desc">The Nokia classic. Arrow keys to move.</p>
+            <span class="game-card__tag">Arrow Keys</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="tictactoe" data-reveal data-reveal-delay="100">
+          <div class="game-card__preview game-card__preview--ttt">
+            <div class="game-card__pixel-art ttt-art">#</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Tic-Tac-Toe</h3>
+            <p class="game-card__desc">Beat the AI. Classic X vs O.</p>
+            <span class="game-card__tag">Click</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="2048" data-reveal data-reveal-delay="200">
+          <div class="game-card__preview game-card__preview--2048">
+            <div class="game-card__pixel-art num-art">2048</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">2048</h3>
+            <p class="game-card__desc">Slide tiles. Merge to 2048.</p>
+            <span class="game-card__tag">Arrow Keys / Swipe</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="memory" data-reveal data-reveal-delay="300">
+          <div class="game-card__preview game-card__preview--memory">
+            <div class="game-card__pixel-art memory-art">?</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Memory Match</h3>
+            <p class="game-card__desc">Flip cards. Find all pairs.</p>
+            <span class="game-card__tag">Click</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="minesweeper" data-reveal data-reveal-delay="400">
+          <div class="game-card__preview game-card__preview--mines">
+            <div class="game-card__pixel-art mines-art">💣</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Minesweeper</h3>
+            <p class="game-card__desc">Sweep the mines. Don't click one.</p>
+            <span class="game-card__tag">Click / Right-Click</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAME MODAL ═══ -->
+  <div class="game-modal" id="game-modal">
+    <div class="game-modal__backdrop" id="modal-backdrop"></div>
+    <div class="game-modal__container">
+      <div class="game-modal__header">
+        <h2 class="game-modal__title" id="modal-title">Snake</h2>
+        <div class="game-modal__controls">
+          <span class="game-modal__score">Score: <strong id="modal-score">0</strong></span>
+          <button class="game-modal__btn" id="modal-restart" title="Restart">↻</button>
+          <button class="game-modal__btn" id="modal-close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="game-modal__body" id="game-container">
+        <!-- Game canvas / DOM injected here -->
+      </div>
+      <div class="game-modal__footer">
+        <span class="game-modal__hint" id="modal-hint">Arrow keys to move</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GAME LIBRARY (Netflix-style) ═══ -->
+  <section class="section library" id="library">
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">02</span>
+        <h2 class="section__title">Game Library<span>.</span></h2>
+      </div>
+      <p class="library__intro" data-reveal data-reveal-delay="100">
+        From 90s cyber café classics to modern masterpieces — the community library 
+        of every game that ever mattered. Click any title to explore.
+      </p>
+
+      <!-- Category filter pills -->
+      <div class="library__filters" id="library-filters" data-reveal data-reveal-delay="200">
+        <button class="lib-pill active" data-category="all">All</button>
+        <button class="lib-pill" data-category="cafe">☕ Cyber Café Legends</button>
+        <button class="lib-pill" data-category="90s">📼 90s Classics</button>
+        <button class="lib-pill" data-category="2000s">💿 2000s Era</button>
+        <button class="lib-pill" data-category="2010s">🎮 2010s Golden Age</button>
+        <button class="lib-pill" data-category="modern">🚀 Modern (2020+)</button>
+        <button class="lib-pill" data-category="worldwide">🌍 Worldwide</button>
+        <button class="lib-pill" data-category="trending">🔥 Trending Now</button>
+        <button class="lib-pill" data-category="toprated">👑 Highest Rated</button>
+      </div>
+
+      <!-- RAWG-powered search -->
+      <div class="library__search" data-reveal data-reveal-delay="250">
+        <div class="glass-search">
+          <svg class="glass-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="library-search" class="glass-search__input" placeholder="Search 800,000+ games…" autocomplete="off">
+          <div class="glass-search__glow"></div>
+        </div>
+      </div>
+
+      <!-- Netflix-style rows (injected by JS) -->
+      <div id="library-rows"></div>
+      <div id="library-loading" class="library__loader" style="display:none">
+        <div class="loader-ring"></div><span>Fetching from RAWG…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAME DETAIL OVERLAY ═══ -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-overlay__backdrop" id="detail-backdrop"></div>
+    <div class="detail-overlay__sheet" id="detail-sheet">
+      <!-- Hero banner -->
+      <div class="detail__hero" id="detail-hero">
+        <div class="detail__hero-gradient"></div>
+        <button class="detail__close" id="detail-close">✕</button>
+        <div class="detail__hero-content">
+          <h1 class="detail__title" id="detail-title"></h1>
+          <div class="detail__meta" id="detail-meta"></div>
+          <p class="detail__tagline" id="detail-tagline"></p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="detail__tabs">
+        <button class="detail__tab active" data-tab="overview">Overview</button>
+        <button class="detail__tab" data-tab="media">Screenshots & Trailers</button>
+        <button class="detail__tab" data-tab="achievements">Achievements</button>
+        <button class="detail__tab" data-tab="similar">More Like This</button>
+        <button class="detail__tab" data-tab="stores">Where to Buy</button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="detail__panels">
+        <!-- Overview -->
+        <div class="detail__panel active" id="panel-overview">
+          <div class="detail__overview-grid">
+            <div class="detail__desc" id="detail-desc">
+              <div class="glass-loader"><div class="loader-ring"></div><span>Loading from RAWG…</span></div>
+            </div>
+            <div class="detail__sidebar">
+              <div class="detail__info-block glass-card" id="detail-info"></div>
+              <div class="detail__stats" id="detail-stats"></div>
+              <div class="detail__ratings-visual" id="detail-ratings"></div>
+              <div class="detail__tags" id="detail-tags"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Media -->
+        <div class="detail__panel" id="panel-media">
+          <div class="detail__media-grid" id="detail-media">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading media…</span></div>
+          </div>
+        </div>
+        <!-- Achievements -->
+        <div class="detail__panel" id="panel-achievements">
+          <div id="detail-achievements">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading achievements…</span></div>
+          </div>
+        </div>
+        <!-- Similar -->
+        <div class="detail__panel" id="panel-similar">
+          <div id="detail-similar">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Finding similar games…</span></div>
+          </div>
+        </div>
+        <!-- Stores -->
+        <div class="detail__panel" id="panel-stores">
+          <div id="detail-stores">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading stores…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy"><a href="index.html" style="color:var(--neon-pink)">&larr; Back to Portfolio</a></span>
+      <span class="footer__copy">Built by <strong>ishwar</strong> &mdash; &copy; 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ishwar — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__glitch" data-text="PUDIISH">PUDIISH</div>
+    <div class="loader__bar">
+      <div class="loader__bar-fill" id="loader-bar-fill"></div>
+    </div>
+    <div class="loader__counter" id="loader-counter">0%</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav__logo">Pudi<span>Ish</span></a>
+    <div class="nav__links">
+      <a href="#about" class="nav__link">About</a>
+      <a href="#skills" class="nav__link">Skills</a>
+      <a href="#projects" class="nav__link">Projects</a>
+      <a href="games.html" class="nav__link">Arcade</a>
+      <a href="desitv.html" class="nav__link">DesiTV</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </div>
+    <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" class="mobile-menu__link">About</a>
+    <a href="#skills" class="mobile-menu__link">Skills</a>
+    <a href="#projects" class="mobile-menu__link">Projects</a>
+    <a href="games.html" class="mobile-menu__link">Arcade</a>
+    <a href="desitv.html" class="mobile-menu__link">DesiTV</a>
+    <a href="#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION: HERO — Tokyo Night Parallax -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="parallax-container" id="parallax-hero">
+      <div class="parallax-layer" data-depth="0.03">
+        <div class="hero__stars"></div>
+      </div>
+      <div class="parallax-layer" data-depth="0.06">
+        <div class="hero__nebula"></div>
+      </div>
+      <div class="parallax-layer" data-depth="0.1">
+        <div class="hero__skyline"></div>
+      </div>
+      <div class="parallax-layer" data-depth="0.15">
+        <div class="hero__led-signs">
+          <div class="led-sign led-sign--1">&lt;/&gt;</div>
+          <div class="led-sign led-sign--2">DEPLOY</div>
+          <div class="led-sign led-sign--3">{dev}</div>
+          <div class="led-sign led-sign--4">&gt;&gt;_</div>
+          <div class="led-sign led-sign--5">sudo</div>
+        </div>
+      </div>
+      <div class="parallax-layer" data-depth="0.2">
+        <div class="hero__neon-reflections"></div>
+      </div>
+      <div class="parallax-layer" data-depth="0.3">
+        <div class="hero__particles" id="particles"></div>
+      </div>
+    </div>
+
+    <div class="hero__scanlines"></div>
+
+    <div class="hero__content">
+      <div class="hero__tag">
+        <span class="hero__tag-line"></span>
+        <span class="hero__tag-text">Assoc Programmer Analyst @ Moody's</span>
+      </div>
+      <div class="hero__greeting">Hello, I'm</div>
+      <h1 class="hero__title">
+        <span class="hero__title-line" data-reveal>
+          <span>Ishwar</span>
+        </span>
+      </h1>
+      <div class="hero__typewriter">
+        <span class="hero__typewriter-text" id="typewriter"></span>
+        <span class="hero__typewriter-cursor">|</span>
+      </div>
+      <p class="hero__subtitle" data-reveal>
+        I solve problems, automate what I can. Equal parts logic,<br>
+        chaos &amp; Google search wizardry 🔍
+      </p>
+      <div class="hero__cta" data-reveal>
+        <a href="https://www.linkedin.com/in/swarnapudi-ishwar-baa1411b0/" target="_blank" rel="noopener noreferrer" class="btn btn--neon" aria-label="LinkedIn">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/pudiish" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" aria-label="GitHub">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1hnk6xt7Ez-fXTiuXDom34ZzxbES6ti61/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" aria-label="Resume">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Resume</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll-indicator">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION: ABOUT -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section about" id="about">
+    <div class="section__parallax-bg" data-parallax-bg data-speed="0.3"></div>
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">01</span>
+        <h2 class="section__title">About Me<span>.</span></h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__image-wrapper" data-reveal data-reveal-delay="200">
+          <div class="about__image">
+            <img src="https://images.unsplash.com/photo-1522504736366-8ea8bccc1e66?q=80&w=600&auto=format&fit=crop" alt="About" loading="lazy">
+          </div>
+          <div class="about__image-frame"></div>
+          <div class="about__image-neon-border"></div>
+        </div>
+        <div class="about__content">
+          <p class="about__bio" data-reveal data-reveal-delay="300">
+            Curious human trying to make sense of tech ☕. Building cool stuff, 
+            breaking it occasionally, and learning something new every day 🚀.
+          </p>
+
+          <div class="about__card" data-reveal data-reveal-delay="400">
+            <div class="about__card-header">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+              <h3>Work Experience</h3>
+            </div>
+            <div class="about__timeline">
+              <div class="timeline-item">
+                <span class="timeline-item__company">Moody's Analytics</span>
+                <span class="timeline-item__role">Assoc Programmer Analyst</span>
+                <span class="timeline-item__date">Jul 2025 — Present</span>
+                <ul class="timeline-item__details">
+                  <li>DevOps practices and AWS deployment automation.</li>
+                  <li>Infrastructure automation and system reliability improvements.</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-item__company">Salesforce</span>
+                <span class="timeline-item__role">Intern</span>
+                <span class="timeline-item__date">May 2024 — Jun 2024</span>
+                <ul class="timeline-item__details">
+                  <li>Apex programming, LWC development, and API integration.</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-item__company">Coincent.ai</span>
+                <span class="timeline-item__role">Brand Ambassador</span>
+                <span class="timeline-item__date">Jan 2022 — Sep 2022</span>
+                <ul class="timeline-item__details">
+                  <li>Digital campaigns and brand awareness initiatives.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__card" data-reveal data-reveal-delay="500">
+            <div class="about__card-header">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+              <h3>Education</h3>
+            </div>
+            <div class="about__timeline">
+              <div class="timeline-item">
+                <span class="timeline-item__company">SRM University, AP</span>
+                <span class="timeline-item__role">B.Tech — Computer Science</span>
+                <span class="timeline-item__date">Sep 2021 — 2025</span>
+                <ul class="timeline-item__details">
+                  <li>Grade: 9.0/10.0</li>
+                  <li>Specialization in Cybersecurity, AI &amp; ML</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-item__company">Chinmaya Vidyalaya, Jharkhand</span>
+                <span class="timeline-item__role">Senior Secondary (CBSE)</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-item__company">Kerala Public School, Jharkhand</span>
+                <span class="timeline-item__role">Secondary (CBSE)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__info-strip" data-reveal data-reveal-delay="600">
+            <div class="info-chip">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Bengaluru, India</span>
+            </div>
+            <div class="info-chip">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>swarnapudiishwar@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION: SKILLS -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section skills" id="skills">
+    <div class="section__parallax-bg" data-parallax-bg data-speed="0.25"></div>
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">02</span>
+        <h2 class="section__title">Skills<span>.</span></h2>
+      </div>
+
+      <div class="skills__marquee" data-reveal data-reveal-delay="200">
+        <div class="marquee__track">
+          <div class="marquee__content">
+            <span class="marquee__item">HTML/CSS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">JavaScript</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">React</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">Next.js</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">TailwindCSS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">AWS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">DevOps</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">Python</span><span class="marquee__separator">⬥</span>
+          </div>
+          <div class="marquee__content" aria-hidden="true">
+            <span class="marquee__item">HTML/CSS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">JavaScript</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">React</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">Next.js</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">TailwindCSS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">AWS</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">DevOps</span><span class="marquee__separator">⬥</span>
+            <span class="marquee__item">Python</span><span class="marquee__separator">⬥</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills__panels">
+        <div class="skill-panel" data-reveal data-reveal-delay="100">
+          <h3 class="skill-panel__title">
+            <span class="skill-panel__neon-dot"></span>
+            Frontend Development
+          </h3>
+          <div class="skill-panel__bars">
+            <div class="skill-bar" data-skill="HTML/CSS" data-value="80"></div>
+            <div class="skill-bar" data-skill="JavaScript" data-value="70"></div>
+            <div class="skill-bar" data-skill="React" data-value="80"></div>
+            <div class="skill-bar" data-skill="Next.js" data-value="60"></div>
+            <div class="skill-bar" data-skill="TailwindCSS" data-value="80"></div>
+          </div>
+        </div>
+        <div class="skill-panel" data-reveal data-reveal-delay="250">
+          <h3 class="skill-panel__title">
+            <span class="skill-panel__neon-dot skill-panel__neon-dot--blue"></span>
+            Backend &amp; DevOps
+          </h3>
+          <div class="skill-panel__bars">
+            <div class="skill-bar" data-skill="AWS" data-value="75"></div>
+            <div class="skill-bar" data-skill="DevOps" data-value="80"></div>
+            <div class="skill-bar" data-skill="Python" data-value="75"></div>
+            <div class="skill-bar" data-skill="Shell Scripting" data-value="70"></div>
+            <div class="skill-bar" data-skill="Jenkins" data-value="65"></div>
+            <div class="skill-bar" data-skill="NodeJS" data-value="70"></div>
+            <div class="skill-bar" data-skill="MongoDB" data-value="60"></div>
+            <div class="skill-bar" data-skill="MySQL" data-value="60"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION: PROJECTS (GitHub API) -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section projects" id="projects">
+    <div class="section__parallax-bg" data-parallax-bg data-speed="0.2"></div>
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">03</span>
+        <h2 class="section__title">Projects<span>.</span></h2>
+      </div>
+      <div class="projects__grid" id="projects-grid">
+        <div class="projects__loading">
+          <div class="projects__loading-pulse"></div>
+          <span>Fetching repos from GitHub...</span>
+        </div>
+      </div>
+      <div class="projects__more" data-reveal data-reveal-delay="300">
+        <a href="https://github.com/pudiish?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn--neon">
+          <span>View All Repos</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION: CONTACT -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section contact" id="contact">
+    <div class="section__parallax-bg" data-parallax-bg data-speed="0.15"></div>
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">04</span>
+        <h2 class="section__title">Contact<span>.</span></h2>
+      </div>
+      <div class="contact__wrapper">
+        <div class="contact__left" data-reveal data-reveal-delay="200">
+          <p class="contact__intro">
+            Have a project in mind? I'm always open to discussing new 
+            opportunities and creative challenges. Let's build something great.
+          </p>
+          <div class="contact__details">
+            <a href="mailto:swarnapudiishwar@gmail.com" class="contact__link">
+              <span class="contact__link-label">Email</span>
+              <span class="contact__link-value">swarnapudiishwar@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/swarnapudi-ishwar-baa1411b0/" target="_blank" rel="noopener noreferrer" class="contact__link">
+              <span class="contact__link-label">LinkedIn</span>
+              <span class="contact__link-value">linkedin.com/in/swarnapudi-ishwar</span>
+            </a>
+            <a href="https://github.com/pudiish" target="_blank" rel="noopener noreferrer" class="contact__link">
+              <span class="contact__link-label">GitHub</span>
+              <span class="contact__link-value">github.com/pudiish</span>
+            </a>
+          </div>
+        </div>
+        <form class="contact__form" id="contact-form" data-reveal data-reveal-delay="400">
+          <div class="form__row">
+            <div class="form__group">
+              <input type="text" id="firstName" name="firstName" required placeholder=" " autocomplete="given-name">
+              <label for="firstName">First Name</label>
+              <div class="form__line"></div>
+            </div>
+            <div class="form__group">
+              <input type="text" id="lastName" name="lastName" required placeholder=" " autocomplete="family-name">
+              <label for="lastName">Last Name</label>
+              <div class="form__line"></div>
+            </div>
+          </div>
+          <div class="form__group">
+            <input type="email" id="email" name="email" required placeholder=" " autocomplete="email">
+            <label for="email">Email</label>
+            <div class="form__line"></div>
+          </div>
+          <div class="form__group">
+            <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+            <label for="message">Message</label>
+            <div class="form__line"></div>
+          </div>
+          <button type="submit" class="btn btn--neon btn--full" id="contact-submit">
+            <span>Send it</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <div class="form__message" id="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Created by <strong>ishwar</strong> &mdash; &copy; 2026</span>
+      <div class="footer__socials">
+        <a href="https://www.linkedin.com/in/swarnapudi-ishwar-baa1411b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        </a>
+        <a href="https://github.com/pudiish" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a href="mailto:swarnapudiishwar@gmail.com" aria-label="Email">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+</file>
+
+</files>

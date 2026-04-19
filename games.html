@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade — ishwar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Pudi<span>Ish</span></a>
+    <div class="nav__links">
+      <a href="index.html#about" class="nav__link">About</a>
+      <a href="index.html#skills" class="nav__link">Skills</a>
+      <a href="index.html#projects" class="nav__link">Projects</a>
+      <a href="games.html" class="nav__link" style="color:var(--neon-pink);text-shadow:0 0 8px var(--neon-pink-glow);">Arcade</a>
+      <a href="desitv.html" class="nav__link">DesiTV</a>
+      <a href="index.html#contact" class="nav__link">Contact</a>
+    </div>
+    <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#about" class="mobile-menu__link">About</a>
+    <a href="index.html#skills" class="mobile-menu__link">Skills</a>
+    <a href="index.html#projects" class="mobile-menu__link">Projects</a>
+    <a href="games.html" class="mobile-menu__link">Arcade</a>
+    <a href="desitv.html" class="mobile-menu__link">DesiTV</a>
+    <a href="index.html#contact" class="mobile-menu__link">Contact</a>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ═══ ARCADE HERO ═══ -->
+  <section class="arcade-hero">
+    <div class="arcade-hero__bg">
+      <div class="arcade-hero__grid"></div>
+      <div class="arcade-hero__scanlines"></div>
+    </div>
+    <div class="container arcade-hero__content">
+      <div class="arcade-hero__badge">INSERT COIN</div>
+      <h1 class="arcade-hero__title">
+        <span class="arcade-hero__title-line">Retro</span>
+        <span class="arcade-hero__title-line arcade-hero__title-line--accent">Arcade</span>
+      </h1>
+      <p class="arcade-hero__subtitle">Classic games from the golden era. Click a game to play — no quarters needed.</p>
+    </div>
+  </section>
+
+  <!-- ═══ PLAYABLE GAMES ═══ -->
+  <section class="section games-section" id="play">
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">01</span>
+        <h2 class="section__title">Play Now<span>.</span></h2>
+      </div>
+      <div class="games-grid" id="games-grid">
+
+        <div class="game-card" data-game="snake" data-reveal>
+          <div class="game-card__preview game-card__preview--snake">
+            <div class="game-card__pixel-art snake-art"></div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Snake</h3>
+            <p class="game-card__desc">The Nokia classic. Arrow keys to move.</p>
+            <span class="game-card__tag">Arrow Keys</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="tictactoe" data-reveal data-reveal-delay="100">
+          <div class="game-card__preview game-card__preview--ttt">
+            <div class="game-card__pixel-art ttt-art">#</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Tic-Tac-Toe</h3>
+            <p class="game-card__desc">Beat the AI. Classic X vs O.</p>
+            <span class="game-card__tag">Click</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="2048" data-reveal data-reveal-delay="200">
+          <div class="game-card__preview game-card__preview--2048">
+            <div class="game-card__pixel-art num-art">2048</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">2048</h3>
+            <p class="game-card__desc">Slide tiles. Merge to 2048.</p>
+            <span class="game-card__tag">Arrow Keys / Swipe</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="memory" data-reveal data-reveal-delay="300">
+          <div class="game-card__preview game-card__preview--memory">
+            <div class="game-card__pixel-art memory-art">?</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Memory Match</h3>
+            <p class="game-card__desc">Flip cards. Find all pairs.</p>
+            <span class="game-card__tag">Click</span>
+          </div>
+        </div>
+
+        <div class="game-card" data-game="minesweeper" data-reveal data-reveal-delay="400">
+          <div class="game-card__preview game-card__preview--mines">
+            <div class="game-card__pixel-art mines-art">💣</div>
+          </div>
+          <div class="game-card__info">
+            <h3 class="game-card__name">Minesweeper</h3>
+            <p class="game-card__desc">Sweep the mines. Don't click one.</p>
+            <span class="game-card__tag">Click / Right-Click</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAME MODAL ═══ -->
+  <div class="game-modal" id="game-modal">
+    <div class="game-modal__backdrop" id="modal-backdrop"></div>
+    <div class="game-modal__container">
+      <div class="game-modal__header">
+        <h2 class="game-modal__title" id="modal-title">Snake</h2>
+        <div class="game-modal__controls">
+          <span class="game-modal__score">Score: <strong id="modal-score">0</strong></span>
+          <button class="game-modal__btn" id="modal-restart" title="Restart">↻</button>
+          <button class="game-modal__btn" id="modal-close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="game-modal__body" id="game-container">
+        <!-- Game canvas / DOM injected here -->
+      </div>
+      <div class="game-modal__footer">
+        <span class="game-modal__hint" id="modal-hint">Arrow keys to move</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GAME LIBRARY (Netflix-style) ═══ -->
+  <section class="section library" id="library">
+    <div class="neon-line neon-line--top"></div>
+    <div class="container">
+      <div class="section__header" data-reveal>
+        <span class="section__number">02</span>
+        <h2 class="section__title">Game Library<span>.</span></h2>
+      </div>
+      <p class="library__intro" data-reveal data-reveal-delay="100">
+        From 90s cyber café classics to modern masterpieces — the community library 
+        of every game that ever mattered. Click any title to explore.
+      </p>
+
+      <!-- Category filter pills -->
+      <div class="library__filters" id="library-filters" data-reveal data-reveal-delay="200">
+        <button class="lib-pill active" data-category="all">All</button>
+        <button class="lib-pill" data-category="cafe">☕ Cyber Café Legends</button>
+        <button class="lib-pill" data-category="90s">📼 90s Classics</button>
+        <button class="lib-pill" data-category="2000s">💿 2000s Era</button>
+        <button class="lib-pill" data-category="2010s">🎮 2010s Golden Age</button>
+        <button class="lib-pill" data-category="modern">🚀 Modern (2020+)</button>
+        <button class="lib-pill" data-category="worldwide">🌍 Worldwide</button>
+        <button class="lib-pill" data-category="trending">🔥 Trending Now</button>
+        <button class="lib-pill" data-category="toprated">👑 Highest Rated</button>
+      </div>
+
+      <!-- RAWG-powered search -->
+      <div class="library__search" data-reveal data-reveal-delay="250">
+        <div class="glass-search">
+          <svg class="glass-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="library-search" class="glass-search__input" placeholder="Search 800,000+ games…" autocomplete="off">
+          <div class="glass-search__glow"></div>
+        </div>
+      </div>
+
+      <!-- Netflix-style rows (injected by JS) -->
+      <div id="library-rows"></div>
+      <div id="library-loading" class="library__loader" style="display:none">
+        <div class="loader-ring"></div><span>Fetching from RAWG…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAME DETAIL OVERLAY ═══ -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-overlay__backdrop" id="detail-backdrop"></div>
+    <div class="detail-overlay__sheet" id="detail-sheet">
+      <!-- Hero banner -->
+      <div class="detail__hero" id="detail-hero">
+        <div class="detail__hero-gradient"></div>
+        <button class="detail__close" id="detail-close">✕</button>
+        <div class="detail__hero-content">
+          <h1 class="detail__title" id="detail-title"></h1>
+          <div class="detail__meta" id="detail-meta"></div>
+          <p class="detail__tagline" id="detail-tagline"></p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="detail__tabs">
+        <button class="detail__tab active" data-tab="overview">Overview</button>
+        <button class="detail__tab" data-tab="media">Screenshots & Trailers</button>
+        <button class="detail__tab" data-tab="achievements">Achievements</button>
+        <button class="detail__tab" data-tab="similar">More Like This</button>
+        <button class="detail__tab" data-tab="stores">Where to Buy</button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="detail__panels">
+        <!-- Overview -->
+        <div class="detail__panel active" id="panel-overview">
+          <div class="detail__overview-grid">
+            <div class="detail__desc" id="detail-desc">
+              <div class="glass-loader"><div class="loader-ring"></div><span>Loading from RAWG…</span></div>
+            </div>
+            <div class="detail__sidebar">
+              <div class="detail__info-block glass-card" id="detail-info"></div>
+              <div class="detail__stats" id="detail-stats"></div>
+              <div class="detail__ratings-visual" id="detail-ratings"></div>
+              <div class="detail__tags" id="detail-tags"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Media -->
+        <div class="detail__panel" id="panel-media">
+          <div class="detail__media-grid" id="detail-media">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading media…</span></div>
+          </div>
+        </div>
+        <!-- Achievements -->
+        <div class="detail__panel" id="panel-achievements">
+          <div id="detail-achievements">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading achievements…</span></div>
+          </div>
+        </div>
+        <!-- Similar -->
+        <div class="detail__panel" id="panel-similar">
+          <div id="detail-similar">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Finding similar games…</span></div>
+          </div>
+        </div>
+        <!-- Stores -->
+        <div class="detail__panel" id="panel-stores">
+          <div id="detail-stores">
+            <div class="glass-loader"><div class="loader-ring"></div><span>Loading stores…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy"><a href="index.html" style="color:var(--neon-pink)">&larr; Back to Portfolio</a></span>
+      <span class="footer__copy">Built by <strong>ishwar</strong> &mdash; &copy; 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>
