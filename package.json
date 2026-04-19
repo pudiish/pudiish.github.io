@@ -1,0 +1,13 @@
+{
+  "name": "pudiish-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio site — ishwar swarnapudi",
+  "author": "ishwar swarnapudi <swarnapudiishwar@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://pudiish.github.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pudiish/pudiish.github.io.git"
+  },
+  "private": true
+}

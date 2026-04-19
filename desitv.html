@@ -72,6 +72,41 @@
     }
     @keyframes desitv-spin { to { transform: rotate(360deg); } }
 
+    /* ─── Fallback card when iframe is blocked ─── */
+    .desitv-fallback {
+      display: none; position: absolute; inset: 0;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 20px; background: var(--bg-card); z-index: 2; padding: 40px;
+      text-align: center;
+    }
+    .desitv-fallback.visible { display: flex; }
+    .desitv-fallback__icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(0,229,255,0.08); border: 1px solid var(--neon-pink);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px var(--neon-pink-glow);
+    }
+    .desitv-fallback__icon svg { width: 32px; height: 32px; color: var(--neon-pink); }
+    .desitv-fallback__title {
+      font-family: var(--font-display); font-size: 22px; font-weight: 700;
+      color: var(--text-primary);
+    }
+    .desitv-fallback__desc {
+      font-size: 14px; color: var(--text-muted); max-width: 420px; line-height: 1.6;
+    }
+    .desitv-fallback__cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-size: 15px; font-weight: 600;
+      color: var(--bg-primary); background: var(--neon-pink);
+      padding: 12px 32px; border-radius: 60px; text-decoration: none;
+      box-shadow: 0 0 20px var(--neon-pink-glow);
+      transition: all 0.3s ease;
+    }
+    .desitv-fallback__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px var(--neon-pink-glow), 0 4px 20px rgba(0,0,0,0.3);
+    }
+
     @media (max-width: 768px) {
       .desitv-embed-container { min-height: 60vh; }
     }
@@ -82,31 +117,15 @@
   <div class="cursor" id="cursor"></div>
   <div class="cursor-follower" id="cursor-follower"></div>
 
-  <!-- Navigation -->
+  <!-- Navigation (injected by JS from config) -->
   <nav class="nav scrolled" id="nav">
     <a href="index.html" class="nav__logo">Pudi<span>Ish</span></a>
-    <div class="nav__links">
-      <a href="index.html#about" class="nav__link">About</a>
-      <a href="index.html#skills" class="nav__link">Skills</a>
-      <a href="index.html#projects" class="nav__link">Projects</a>
-      <a href="games.html" class="nav__link">Arcade</a>
-      <a href="desitv.html" class="nav__link" style="color:var(--neon-pink);text-shadow:0 0 8px var(--neon-pink-glow);">DesiTV</a>
-      <a href="index.html#contact" class="nav__link">Contact</a>
-    </div>
+    <div class="nav__links" id="nav-links"></div>
     <button class="nav__menu-btn" id="menu-btn" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="index.html#about" class="mobile-menu__link">About</a>
-    <a href="index.html#skills" class="mobile-menu__link">Skills</a>
-    <a href="index.html#projects" class="mobile-menu__link">Projects</a>
-    <a href="games.html" class="mobile-menu__link">Arcade</a>
-    <a href="desitv.html" class="mobile-menu__link">DesiTV</a>
-    <a href="index.html#contact" class="mobile-menu__link">Contact</a>
-  </div>
+  <div class="mobile-menu" id="mobile-menu"></div>
 
   <!-- Scroll Progress -->
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -115,28 +134,40 @@
   <section class="desitv-page">
     <div class="desitv-header">
       <div class="desitv-badge">📺 LIVE</div>
-      <h1 class="desitv-title"><span>DesiTV</span></h1>
-      <p class="desitv-subtitle">Nostalgic retro TV streaming — relive the 2000s Indian television experience, synced across all devices.</p>
-      <a href="https://desi-tv.vercel.app/tv" target="_blank" rel="noopener noreferrer" class="desitv-link">
+      <h1 class="desitv-title"><span id="desitv-title-text">DesiTV</span></h1>
+      <p class="desitv-subtitle" id="desitv-subtitle">Nostalgic retro TV streaming — relive the 2000s Indian television experience, synced across all devices.</p>
+      <a id="desitv-open-link" href="#" target="_blank" rel="noopener noreferrer" class="desitv-link">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         Open in New Tab
       </a>
     </div>
 
     <div class="desitv-embed-wrapper">
-      <div class="desitv-embed-container">
+      <div class="desitv-embed-container" id="desitv-container">
         <div class="desitv-loading" id="desitv-loading">
           <div class="desitv-loading-pulse"></div>
           <span>Loading DesiTV...</span>
         </div>
-        <iframe
-          src="https://desi-tv.vercel.app/tv"
-          title="DesiTV"
-          allow="autoplay; fullscreen; encrypted-media"
-          allowfullscreen
-          loading="lazy"
-          onload="document.getElementById('desitv-loading').style.display='none';"
-        ></iframe>
+
+        <!-- Fallback shown when iframe fails / is blocked -->
+        <div class="desitv-fallback" id="desitv-fallback">
+          <div class="desitv-fallback__icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div class="desitv-fallback__title">DesiTV can't be embedded here</div>
+          <div class="desitv-fallback__desc">
+            The streaming app blocks iframe embedding for security reasons.
+            Open it directly in a new tab for the full experience.
+          </div>
+          <a id="desitv-fallback-cta" href="#" target="_blank" rel="noopener noreferrer" class="desitv-fallback__cta">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Launch DesiTV
+          </a>
+        </div>
+
+        <!-- Iframe injected by JS -->
       </div>
     </div>
   </section>
@@ -145,11 +176,72 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span class="footer__copy"><a href="index.html" style="color:var(--neon-pink)">&larr; Back to Portfolio</a></span>
-      <span class="footer__copy">Built by <strong>ishwar</strong> &mdash; &copy; 2026</span>
+      <span class="footer__copy">Built by <strong id="footer-author">ishwar</strong> &mdash; &copy; <span id="footer-year">2026</span></span>
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    /* ─── DesiTV bootstrap: reads from SiteConfig ─── */
+    (function () {
+      const cfg = SiteConfig.desiTV;
+
+      // Populate from config
+      document.getElementById('desitv-title-text').textContent = cfg.title;
+      document.getElementById('desitv-subtitle').textContent = cfg.tagline;
+      document.getElementById('desitv-open-link').href = cfg.url;
+      document.getElementById('desitv-fallback-cta').href = cfg.url;
+      document.getElementById('footer-author').textContent = SiteConfig.author;
+      document.getElementById('footer-year').textContent = SiteConfig.year;
+
+      // Inject iframe
+      const container = document.getElementById('desitv-container');
+      const loading = document.getElementById('desitv-loading');
+      const fallback = document.getElementById('desitv-fallback');
+      const iframe = document.createElement('iframe');
+      iframe.src = cfg.url;
+      iframe.title = cfg.title;
+      iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('loading', 'lazy');
+
+      let loaded = false;
+
+      iframe.addEventListener('load', () => {
+        loaded = true;
+        loading.style.display = 'none';
+
+        // Even after "load" fires, an X-Frame-Options block renders a blank page.
+        // Try to detect by checking if iframe document is accessible (same-origin only).
+        try {
+          // If cross-origin and truly loaded, this throws — which is fine.
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          // If we CAN access it and it's blank, it was blocked.
+          if (doc && doc.body && doc.body.innerHTML.trim() === '') {
+            showFallback();
+          }
+        } catch (_) {
+          // Cross-origin: can't inspect — assume it loaded OK
+        }
+      });
+
+      iframe.addEventListener('error', showFallback);
+
+      // Timeout: if nothing loads within configured time, show fallback
+      setTimeout(() => {
+        if (!loaded) showFallback();
+      }, cfg.iframeTimeoutMs);
+
+      function showFallback() {
+        loading.style.display = 'none';
+        fallback.classList.add('visible');
+        iframe.style.display = 'none';
+      }
+
+      container.appendChild(iframe);
+    })();
+  </script>
 </body>
 </html>

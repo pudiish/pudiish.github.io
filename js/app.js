@@ -174,11 +174,9 @@
     init() {
       const el = document.getElementById('typewriter');
       if (!el) return;
-      const phrases = [
-        'Assoc Programmer Analyst @Moody\'s',
-        'DevOps Engineer',
-        'Software Developer'
-      ];
+      const phrases = (typeof SiteConfig !== 'undefined' && SiteConfig.typewriterPhrases)
+        ? SiteConfig.typewriterPhrases
+        : ['Software Developer'];
       let phraseIdx = 0, charIdx = 0, deleting = false;
 
       const type = () => {
@@ -221,22 +219,26 @@
           <span>Fetching repositories…</span>
         </div>`;
 
-      fetch('https://api.github.com/users/pudiish/repos?per_page=100&sort=updated')
+      const ghCfg = typeof SiteConfig !== 'undefined' ? SiteConfig.github : {};
+      const reposUrl = (ghCfg.reposEndpoint || 'https://api.github.com/users/pudiish/repos') + '?per_page=100&sort=updated';
+      fetch(reposUrl)
         .then(r => {
           if (!r.ok) throw new Error('GitHub API error');
           return r.json();
         })
         .then(repos => {
           // Filter out forks and sort: prioritize JS/React repos, then by recency
+          const priorityLangs = ghCfg.priorityLangs || ['JavaScript', 'TypeScript', 'Python'];
+          const maxRepos = ghCfg.maxRepos || 4;
           const filtered = repos
             .filter(r => !r.fork)
             .sort((a, b) => {
-              const langPriority = l => (['JavaScript', 'TypeScript', 'Python'].includes(l) ? 0 : 1);
+              const langPriority = l => (priorityLangs.includes(l) ? 0 : 1);
               const diff = langPriority(a.language) - langPriority(b.language);
               if (diff !== 0) return diff;
               return new Date(b.updated_at) - new Date(a.updated_at);
             })
-            .slice(0, 4);
+            .slice(0, maxRepos);
 
           if (!filtered.length) {
             grid.innerHTML = '<p style="color:var(--text-muted);text-align:center;grid-column:1/-1">No repositories found.</p>';
@@ -265,7 +267,7 @@
         .catch(() => {
           grid.innerHTML = `
             <p style="color:var(--text-muted);text-align:center;grid-column:1/-1">
-              Unable to load repositories. <a href="https://github.com/pudiish" target="_blank" rel="noopener noreferrer" style="color:var(--neon-pink)">View on GitHub</a>
+              Unable to load repositories. <a href="${(typeof SiteConfig !== 'undefined' ? SiteConfig.contact.github : 'https://github.com/pudiish')}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-pink)">View on GitHub</a>
             </p>`;
         });
     },
@@ -386,6 +388,27 @@
       const nav = document.querySelector('.nav');
       const menuBtn = document.querySelector('.nav__menu-btn');
       const mobileMenu = document.querySelector('.mobile-menu');
+
+      // Build nav links from config if containers are empty
+      if (typeof SiteConfig !== 'undefined' && SiteConfig.nav) {
+        const desktopContainer = document.getElementById('nav-links');
+        const mobileContainer = document.getElementById('mobile-menu');
+        const currentPage = location.pathname.split('/').pop() || 'index.html';
+
+        if (desktopContainer && !desktopContainer.children.length) {
+          desktopContainer.innerHTML = SiteConfig.nav.map(item => {
+            const isActive = item.href.split('#')[0] === currentPage || item.href === currentPage;
+            const accentStyle = item.accent ? ' style="color:var(--neon-pink);text-shadow:0 0 8px var(--neon-pink-glow);"' : '';
+            return `<a href="${item.href}" class="nav__link${isActive ? ' active' : ''}"${accentStyle}>${item.label}</a>`;
+          }).join('');
+        }
+        if (mobileContainer && !mobileContainer.children.length) {
+          mobileContainer.innerHTML = SiteConfig.nav.map(item =>
+            `<a href="${item.href}" class="mobile-menu__link">${item.label}</a>`
+          ).join('');
+        }
+      }
+
       const mobileLinks = document.querySelectorAll('.mobile-menu__link');
 
       // Scrolled state

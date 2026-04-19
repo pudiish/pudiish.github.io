@@ -6,12 +6,10 @@
 /* ─── MATH UTILITIES ─── */
 const Utils = {
   lerp: (a, b, t) => a + (b - a) * t,
-  
-  /* ─── CONTACT INFO ─── */
-  CONTACT: {
-    email: 'swarnapudiishwar@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/swarnapudi-ishwar-baa1411b0/',
-    github: 'https://github.com/pudiish'
+
+  /* ─── CONTACT INFO (delegates to SiteConfig) ─── */
+  get CONTACT() {
+    return typeof SiteConfig !== 'undefined' ? SiteConfig.contact : {};
   },
 
   /* ─── DOM UTILITIES ─── */
